@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@source "./";
+
+@theme {
+  --color-brand-red: #e63946;
+  --color-brand-saffron: #ff9933;
+  --color-brand-black: #1a1a1a;
+  --color-brand-white: #ffffff;
+}
+
+/* Overriding dark mode to use a selector instead of media query. 
+   Since we don't apply the 'dark' class, this effectively disables dark mode while 
+   keeping the 'dark:' classes in the code for possible future use. */
+@variant dark (&:where(.dark, .dark *));
+
+html,
+body {
+
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(to right, #f6f7f8 8%, #edeef1 18%, #f6f7f8 33%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
